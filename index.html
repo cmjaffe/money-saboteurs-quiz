@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Money Saboteurs Quiz | Positive Money Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal:    #3e7090;
+    --teal-light: #e8f2f7;
+    --green:   #438b42;
+    --green-light: #eaf4ea;
+    --gold:    #efa515;
+    --gold-light: #fef6e0;
+    --dark:    #1a2b2e;
+    --mid:     #4a6267;
+    --soft:    #f5f9fa;
+    --white:   #ffffff;
+    --border:  #cde0ea;
+    --shadow:  0 4px 24px rgba(62,112,144,0.10);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--soft);
+    color: var(--dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ── HEADER ── */
+  header {
+    width: 100%;
+    background: var(--teal);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-badge {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    background: var(--white);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    line-height: 1.1;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 9px;
+    color: var(--teal);
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .logo-badge .money { color: var(--gold); font-size: 10px; }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  /* ── MAIN CONTAINER ── */
+  main {
+    width: 100%;
+    max-width: 720px;
+    padding: 40px 24px 80px;
+    flex: 1;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── WELCOME ── */
+  .welcome-card {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 48px 40px;
+    text-align: center;
+  }
+  .welcome-card .eyebrow {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .welcome-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--teal);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+  .welcome-card p {
+    color: var(--mid);
+    font-size: 1.15rem;
+    line-height: 1.8;
+    max-width: 520px;
+    margin: 0 auto 14px;
+  }
+  .welcome-meta {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin: 28px 0 36px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 4px;
+  }
+  .meta-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--teal);
+    font-weight: 700;
+  }
+  .meta-label { font-size: 1rem; color: var(--mid); font-weight: 500; }
+
+  /* ── BUTTON ── */
+  .btn {
+    display: inline-block;
+    background: var(--green);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 16px 44px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.02em;
+  }
+  .btn:hover { background: #336832; transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--teal);
+    color: var(--teal);
+  }
+  .btn-outline:hover { background: var(--teal-light); transform: none; }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    margin-bottom: 28px;
+  }
+  .progress-top {
+    display: flex; justify-content: space-between;
+    font-size: 1rem; color: var(--mid); margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .progress-bar-bg {
+    background: var(--border);
+    border-radius: 99px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    background: linear-gradient(90deg, var(--teal), var(--green));
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  /* ── QUESTION CARD ── */
+  .question-card {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 40px 36px;
+  }
+  .q-group-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--dark);
+    line-height: 1.5;
+    margin-bottom: 36px;
+    min-height: 80px;
+  }
+
+  /* ── SCALE ── */
+  .scale-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .scale-option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .scale-option:hover { border-color: var(--teal); background: var(--teal-light); }
+  .scale-option.selected { border-color: var(--teal); background: var(--teal-light); }
+  .scale-option.selected .scale-num { background: var(--teal); color: var(--white); }
+  .scale-num {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--soft);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1.05rem;
+    color: var(--teal);
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .scale-label { font-size: 1.1rem; color: var(--dark); font-weight: 400; }
+
+  /* ── NAV BUTTONS ── */
+  .q-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* ── RESULTS ── */
+  .results-header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .results-header .eyebrow {
+    font-size: 0.95rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .results-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.3rem; color: var(--teal); margin-bottom: 12px;
+  }
+  .results-header p { color: var(--mid); font-size: 1.1rem; line-height: 1.7; }
+
+  /* gap notice */
+  .gap-notice {
+    background: var(--gold-light);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 1.05rem;
+    color: var(--dark);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  /* saboteur result card */
+  .result-card {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .result-card-header {
+    padding: 20px 28px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .result-card.primary .result-card-header { background: var(--teal); }
+  .result-card.secondary .result-card-header { background: var(--green); }
+  .result-badge {
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(255,255,255,0.2);
+    color: var(--white);
+    padding: 4px 10px; border-radius: 99px;
+    flex-shrink: 0;
+  }
+  .result-card-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--white);
+  }
+  .result-score {
+    margin-left: auto;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: rgba(255,255,255,0.95);
+  }
+  .result-score span { font-size: 1rem; font-weight: 400; opacity: 0.75; }
+  .result-card-body { padding: 24px 28px; }
+  .result-lie {
+    font-size: 0.95rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .result-lie-text {
+    font-style: italic;
+    color: var(--mid);
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .result-desc { font-size: 1.05rem; color: var(--dark); line-height: 1.85; }
+
+  /* chart */
+  .chart-card {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 28px;
+    margin-bottom: 28px;
+  }
+  .chart-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--teal);
+    margin-bottom: 20px;
+  }
+  .chart-row {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 12px;
+  }
+  .chart-name {
+    width: 140px; font-size: 0.95rem;
+    font-weight: 600; color: var(--mid);
+    flex-shrink: 0; text-align: right;
+  }
+  .chart-bar-bg {
+    flex: 1; background: var(--soft);
+    border-radius: 99px; height: 22px;
+    overflow: hidden;
+  }
+  .chart-bar-fill {
+    height: 100%; border-radius: 99px;
+    background: var(--teal);
+    transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+    display: flex; align-items: center; justify-content: flex-end;
+    padding-right: 8px;
+  }
+  .chart-bar-fill.top1 { background: var(--teal); }
+  .chart-bar-fill.top2 { background: var(--green); }
+  .chart-bar-fill.other { background: var(--border); }
+  .chart-val {
+    font-size: 0.9rem; font-weight: 700;
+    color: var(--white);
+  }
+  .chart-val.low { color: var(--mid); margin-left: 6px; }
+
+  .retake-wrap { text-align: center; margin-top: 32px; }
+
+  /* ── FOOTER ── */
+  footer {
+    width: 100%;
+    background: var(--teal);
+    padding: 16px 32px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.7);
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  @media (max-width: 520px) {
+    .welcome-card { padding: 32px 20px; }
+    .question-card { padding: 28px 20px; }
+    .q-text { font-size: 1.15rem; }
+    .result-card-header { flex-wrap: wrap; gap: 10px; }
+    .result-score { margin-left: 0; }
+    .chart-name { width: 90px; font-size: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-badge">
+    <span>Positive</span>
+    <span class="money">Money</span>
+    <span>Club</span>
+  </div>
+  <h1>My Money Saboteurs Quiz</h1>
+</header>
+
+<main>
+
+  <!-- WELCOME -->
+  <div class="screen active" id="screen-welcome">
+    <div class="welcome-card">
+      <div class="eyebrow">Positive Money Club</div>
+      <h2>Discover Your Money Saboteurs</h2>
+      <p>We all have inner patterns that quietly shape how we earn, spend, save, and give. This quiz helps you identify which Money Saboteurs are most active in your financial life — so you can catch the lies and move forward with clarity and choice.</p>
+      <div class="welcome-meta">
+        <div class="meta-item">
+          <span class="meta-num">45</span>
+          <span class="meta-label">Questions</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-num">9</span>
+          <span class="meta-label">Saboteur Types</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-num">~5</span>
+          <span class="meta-label">Minutes</span>
+        </div>
+      </div>
+      <p style="font-size:1.05rem; color:var(--mid); margin-bottom:28px;">Rate each statement on a scale of 1 (Never) to 5 (Always) based on how you typically think, feel, or behave around money. There are no right or wrong answers.</p>
+      <button class="btn" onclick="startQuiz()">Begin the Quiz →</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="screen-quiz">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span id="progress-label">Question 1 of 45</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="question-card">
+      <div class="q-group-label" id="q-group"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="scale-wrap" id="scale-wrap"></div>
+      <div class="q-nav">
+        <button class="btn btn-outline" id="btn-back" onclick="goBack()">← Back</button>
+        <button class="btn" id="btn-next" onclick="goNext()" disabled>Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="screen" id="screen-results">
+    <div class="results-header">
+      <div class="eyebrow">Your Results</div>
+      <h2>Your Money Saboteurs</h2>
+      <p id="results-intro"></p>
+    </div>
+    <div class="gap-notice" id="gap-notice"></div>
+    <div id="primary-card"></div>
+    <div id="secondary-card"></div>
+    <div class="chart-card">
+      <h4>All Nine Saboteur Scores</h4>
+      <div id="chart-rows"></div>
+    </div>
+    <div class="retake-wrap">
+      <button class="btn btn-outline" onclick="retake()">Retake the Quiz</button>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  &copy; 2026 <a href="https://www.positivemoneyclub.com" target="_blank">Positive Money Club</a> &nbsp;|&nbsp; positivemoneyclub.com
+</footer>
+
+<script>
+// ─────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────
+const SABOTEURS = [
+  {
+    key: "avoider",
+    name: "Avoider",
+    lie: "Avoiding the problem is a positive move.",
+    description: "The Money Avoider focuses on the positive and pleasant in an extreme way. She avoids difficult and unpleasant tasks and conflicts related to money that can lead to procrastination and avoidance. This avoidance often shows up as delayed bill payments, unopened financial statements, and postponed conversations about budgeting, debt, or planning. Over time, small money problems grow into larger ones simply because they weren't addressed. The Avoider may also underearn, not because she lacks ability, but because engaging with money — negotiating a raise, tracking income, or setting financial goals — feels too uncomfortable to face.",
+    questions: [
+      "Do you put off looking at your bank account or bills until absolutely necessary?",
+      "Do you avoid conversations about money even when they are important?",
+      "Do you find yourself hoping money problems will resolve themselves without your involvement?",
+      "Do you feel relief when you can hand off a financial task to someone else?",
+      "Do you tend to focus on the positive and minimize money problems that need attention?"
+    ]
+  },
+  {
+    key: "controller",
+    name: "Controller",
+    lie: "Taking control is always the best path.",
+    description: "The Money Controller wants to control financial situations and can get anxious and impatient when things aren't going her way. She sees the world as either in control or out of control. In her financial life, this can look like micromanaging household spending, refusing to delegate financial tasks to a partner or advisor, or making unilateral money decisions that damage trust in relationships. While her attention to detail may produce short-term results, the Controller often misses opportunities to collaborate, co-create, or benefit from others' perspectives and expertise. Her need for control can also make her rigid in financial planning, resistant to change, and slow to adapt when circumstances shift.",
+    questions: [
+      "Do you feel anxious when someone else is making financial decisions that affect you?",
+      "Do you have difficulty trusting others to handle money matters correctly?",
+      "Do you feel the need to review or oversee financial decisions made by others in your household?",
+      "Do you feel uneasy when your financial plan doesn't go exactly as expected?",
+      "Do you prefer to manage all money matters yourself rather than delegate to others?"
+    ]
+  },
+  {
+    key: "hyper-achiever",
+    name: "Hyper-Achiever",
+    lie: "Self-acceptance is conditional on performance and external validation.",
+    description: "The Money Hyper-Achiever depends on constant performance and achievement for self-respect and self-validation. She looks for external success for happiness, which can lead to overworking, over-earning, and over-accumulating — not from a place of purpose, but from a fear of not being enough. Her financial decisions are often driven by status or comparison: the bigger house, the higher salary, the impressive portfolio. She may struggle to enjoy what she has because there is always a next milestone to chase. She is also at risk of neglecting relationships and emotional needs in the pursuit of financial markers of success, and may find that no amount of money ever feels like quite enough.",
+    questions: [
+      "Do you measure your self-worth by your net worth?",
+      "Do you believe that hard work is essential to financial success?",
+      "Do you feel uncomfortable or restless when you are not making financial progress?",
+      "Do you struggle to feel satisfied with your financial situation even when others say you're doing well?",
+      "Have you always been motivated by achievement?"
+    ]
+  },
+  {
+    key: "hyper-rational",
+    name: "Hyper-Rational",
+    lie: "The rational mind is the most valuable form of intelligence when it comes to money.",
+    description: "The Money Hyper-Rational takes an intense and exclusive focus on the rational processing of everything, including money. She values logic over emotions, which can make her a sharp financial analyst but a difficult financial partner. When loved ones have emotional responses to money — fear about job loss, excitement about a dream purchase, grief over an inheritance — she struggles to understand or validate those feelings, and may come across as cold or dismissive. In her own financial life, she may overlook the emotional dimensions of money decisions, such as the toll that chronic frugality takes on relationships, or the deeper values that should guide spending and giving.",
+    questions: [
+      "Do you make all financial decisions based purely on data and logic, without considering emotions?",
+      "Do you find it difficult to understand why others get emotional about money?",
+      "Do you dismiss your partner's or family member's feelings about money as irrational?",
+      "Do you feel frustrated when others let emotions drive their financial decisions?",
+      "Do you find it hard to factor in relationships or feelings when making money choices?"
+    ]
+  },
+  {
+    key: "hyper-vigilant",
+    name: "Hyper-Vigilant",
+    lie: "Dangers are always bigger than they actually are, and staying vigilant is the only way to stay safe.",
+    description: "The Money Hyper-Vigilant focuses on what could go wrong around money. She is anxious and stressed, fearful of danger or financial disaster even when her situation is objectively stable. This hypervigilance can lead to hoarding money out of fear rather than intention, extreme thriftiness that limits joy and generosity, and an inability to invest or take reasonable financial risks. She may underearn because engaging with money feels emotionally unsafe, or she may obsessively monitor finances in a way that creates more anxiety rather than less. Her fear of the future can prevent her from living fully in the present.",
+    questions: [
+      "Do you frequently worry about financial disasters even when your situation is stable?",
+      "Do you find it hard to enjoy your money because you are always thinking about what could go wrong?",
+      "Do you spend significant time monitoring your finances out of fear rather than planning?",
+      "Do you find yourself preparing for worst-case financial scenarios on a regular basis?",
+      "Do you feel anxious about money even when your basic financial needs are met?"
+    ]
+  },
+  {
+    key: "pleaser",
+    name: "Pleaser",
+    lie: "Pleasing others with money is the best way to earn or show love.",
+    description: "The Money Pleaser uses money as a way to gain acceptance and affection. This may feel generous and loving at first, but over time she realizes she consistently puts the financial needs of others before her own. In practice, this can look like always picking up the check, lending money she cannot afford to lose, undercharging for her services, or saying yes to financial requests even when she should say no. The Pleaser may also underearn because raising her rates or negotiating her salary feels like it will cause hardship for others — even at a cost to herself. Resentment can build quietly beneath the surface until it erupts in ways that damage the very relationships she was trying to protect.",
+    questions: [
+      "Do you regularly pay for others even when it puts a strain on your own finances?",
+      "Do you find it difficult to charge what you are worth because you worry about burdening others?",
+      "Do you say yes to financial requests from friends or family even when you should say no?",
+      "Do you use gifts or money to show love or to gain approval from others?",
+      "Do you feel resentful after spending money on others but find yourself doing it again anyway?"
+    ]
+  },
+  {
+    key: "restless",
+    name: "Restless",
+    lie: "Staying busy and always chasing what's next is the same as living fully.",
+    description: "The Money Restless sees money as a source of excitement and variety. She likes staying busy and focusing on activities that feel good in the moment, but that may not serve her long-term financial wellbeing. This can show up as impulsive spending, a closet full of purchases that no longer excite her, or jumping from one financial opportunity or income stream to the next before any of them have a chance to grow. The Restless saboteur may also contribute to underearning by moving from job to job in search of the perfect fit, never staying long enough to build wealth, seniority, or financial momentum. Long-term planning feels dull compared to the next shiny thing.",
+    questions: [
+      "Do you find yourself drawn to new financial opportunities before finishing the ones you started?",
+      "Do you use shopping or spending as a way to seek excitement or variety?",
+      "Do you jump from job to job or income stream to income stream looking for the perfect fit?",
+      "Do you find it hard to stick to a long-term financial plan because something more exciting comes along?",
+      "Do you spend money in the moment for enjoyment without thinking about the long-term impact?"
+    ]
+  },
+  {
+    key: "stickler",
+    name: "Stickler",
+    lie: "Perfectionism is good and doesn't carry a cost.",
+    description: "The Money Stickler takes the need for perfection, order, and organization too far when it comes to finances. She can be anxious and uptight, causing frustration with herself and others when financial systems are not perfect enough. In her financial life, this may look like spending so much time organizing and perfecting a budget that she never actually uses it, or delaying important financial decisions until she has gathered absolutely perfect information. The Stickler can also be critical of partners or family members who don't meet her exacting financial standards, creating tension and conflict around shared money management. Her perfectionism can masquerade as diligence, but it often becomes a barrier to progress and ease.",
+    questions: [
+      "Do you feel anxious when your budget or financial records are not perfectly organized?",
+      "Do you spend so much time perfecting your financial systems that you delay taking action?",
+      "Do you get frustrated with others who don't manage money with the same precision you do?",
+      "Do you avoid financial decisions until you feel you have gathered absolutely perfect information?",
+      "Do you find it hard to move forward financially if everything isn't exactly in order?"
+    ]
+  },
+  {
+    key: "victim",
+    name: "Victim",
+    lie: "Being a victim is the best way to attract attention and care.",
+    description: "The Money Victim gains attention by focusing on internal feelings, especially painful ones. She can be a martyr and blame money, the economy, or others who control money for her unhappiness. In her financial life, this can look like a persistent belief that she doesn't deserve to have money, or that the system is rigged against her in ways that make effort pointless. She may purposely underearn to prove a point, or stay stuck in financial hardship because struggle has become a familiar source of identity and connection. The Victim's story about money often keeps her from taking the steps that could actually change her situation, because taking action would require giving up the narrative that nothing is within her control.",
+    questions: [
+      "Do you feel that outside forces like the economy or others are responsible for your financial situation?",
+      "Do you find yourself talking more about your financial struggles than your financial goals?",
+      "Do you believe you don't deserve to have money or financial success?",
+      "Do you use your financial hardships to gain sympathy or connection from others?",
+      "Do you find it hard to take steps forward financially because you feel powerless to change things?"
+    ]
+  }
+];
+
+const SCALE = [
+  { val: 1, label: "Never" },
+  { val: 2, label: "Rarely" },
+  { val: 3, label: "Sometimes" },
+  { val: 4, label: "Often" },
+  { val: 5, label: "Always" }
+];
+
+// Flatten all questions into a list with saboteur index
+const ALL_QUESTIONS = [];
+SABOTEURS.forEach((s, si) => {
+  s.questions.forEach((q, qi) => {
+    ALL_QUESTIONS.push({ saboteurIndex: si, questionIndex: qi, text: q, saboteurName: s.name });
+  });
+});
+
+// ─────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────
+let currentQ = 0;
+let answers = new Array(45).fill(null);
+
+// ─────────────────────────────────────────
+// NAVIGATION
+// ─────────────────────────────────────────
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startQuiz() {
+  currentQ = 0;
+  answers = new Array(45).fill(null);
+  renderQuestion();
+  showScreen('screen-quiz');
+}
+
+function retake() {
+  showScreen('screen-welcome');
+}
+
+// ─────────────────────────────────────────
+// QUIZ RENDER
+// ─────────────────────────────────────────
+function renderQuestion() {
+  const q = ALL_QUESTIONS[currentQ];
+  const total = ALL_QUESTIONS.length;
+  const pct = Math.round((currentQ / total) * 100);
+
+  document.getElementById('progress-label').textContent = `Question ${currentQ + 1} of ${total}`;
+  document.getElementById('progress-pct').textContent = `${pct}%`;
+  document.getElementById('progress-fill').style.width = `${pct}%`;
+  document.getElementById('q-group').textContent = q.saboteurName;
+  document.getElementById('q-text').textContent = q.text;
+
+  const wrap = document.getElementById('scale-wrap');
+  wrap.innerHTML = '';
+  SCALE.forEach(s => {
+    const div = document.createElement('div');
+    div.className = 'scale-option' + (answers[currentQ] === s.val ? ' selected' : '');
+    div.innerHTML = `<div class="scale-num">${s.val}</div><div class="scale-label">${s.label}</div>`;
+    div.addEventListener('click', () => selectAnswer(s.val));
+    wrap.appendChild(div);
+  });
+
+  document.getElementById('btn-back').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next').disabled = answers[currentQ] === null;
+  document.getElementById('btn-next').textContent = currentQ === total - 1 ? 'See My Results →' : 'Next →';
+}
+
+function selectAnswer(val) {
+  answers[currentQ] = val;
+  document.querySelectorAll('.scale-option').forEach((el, i) => {
+    el.classList.toggle('selected', SCALE[i].val === val);
+    el.querySelector('.scale-num').style.background = SCALE[i].val === val ? 'var(--teal)' : '';
+    el.querySelector('.scale-num').style.color = SCALE[i].val === val ? 'var(--white)' : '';
+  });
+  document.getElementById('btn-next').disabled = false;
+}
+
+function goNext() {
+  if (answers[currentQ] === null) return;
+  if (currentQ < ALL_QUESTIONS.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function goBack() {
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuestion();
+  }
+}
+
+// ─────────────────────────────────────────
+// RESULTS
+// ─────────────────────────────────────────
+function showResults() {
+  // Tally scores
+  const scores = SABOTEURS.map((s, si) => {
+    const qs = ALL_QUESTIONS.filter(q => q.saboteurIndex === si);
+    const total = qs.reduce((sum, q, qi) => {
+      const globalIdx = si * 5 + qi;
+      return sum + (answers[globalIdx] || 0);
+    }, 0);
+    return { name: s.name, key: s.key, score: total, saboteur: s };
+  });
+
+  const sorted = [...scores].sort((a, b) => b.score - a.score);
+  const top1 = sorted[0];
+  const top2 = sorted[1];
+  const gap = top1.score - top2.score;
+
+  // Intro text
+  let introText = `Based on your responses, your two most active Money Saboteurs are the <strong>${top1.name}</strong> and the <strong>${top2.name}</strong>.`;
+  document.getElementById('results-intro').innerHTML = introText;
+
+  // Gap notice
+  let gapText = '';
+  if (gap >= 5) {
+    gapText = `Your <strong>${top1.name}</strong> is clearly your dominant saboteur, running the show most strongly in your financial life. Your <strong>${top2.name}</strong> plays a supporting role, amplifying the pattern.`;
+  } else if (gap >= 2) {
+    gapText = `Your <strong>${top1.name}</strong> leads, but your <strong>${top2.name}</strong> is close behind — both saboteurs are strongly active in your financial life and deserve your attention.`;
+  } else {
+    gapText = `Your <strong>${top1.name}</strong> and <strong>${top2.name}</strong> are nearly tied, meaning both are equally at work in your financial life. Think of them as a team operating together.`;
+  }
+  document.getElementById('gap-notice').innerHTML = gapText;
+
+  // Cards
+  document.getElementById('primary-card').innerHTML = buildResultCard(top1, 'primary', top1.score);
+  document.getElementById('secondary-card').innerHTML = buildResultCard(top2, 'secondary', top2.score);
+
+  // Chart
+  const chartWrap = document.getElementById('chart-rows');
+  chartWrap.innerHTML = '';
+  const maxScore = 25;
+  sorted.forEach((item, idx) => {
+    const pct = Math.round((item.score / maxScore) * 100);
+    const cls = idx === 0 ? 'top1' : idx === 1 ? 'top2' : 'other';
+    const valColor = pct < 20 ? 'low' : '';
+    chartWrap.innerHTML += `
+      <div class="chart-row">
+        <div class="chart-name">${item.name}</div>
+        <div class="chart-bar-bg">
+          <div class="chart-bar-fill ${cls}" style="width:${pct}%">
+            ${pct >= 20 ? `<span class="chart-val">${item.score}</span>` : ''}
+          </div>
+          ${pct < 20 ? `<span class="chart-val low">${item.score}</span>` : ''}
+        </div>
+      </div>`;
+  });
+
+  showScreen('screen-results');
+
+  // Animate bars after render
+  setTimeout(() => {
+    document.querySelectorAll('.chart-bar-fill').forEach(bar => {
+      const w = bar.style.width;
+      bar.style.width = '0%';
+      requestAnimationFrame(() => { bar.style.width = w; });
+    });
+  }, 100);
+}
+
+function buildResultCard(item, type, score) {
+  return `
+    <div class="result-card ${type}">
+      <div class="result-card-header">
+        <div class="result-badge">${type === 'primary' ? 'Primary Saboteur' : 'Secondary Saboteur'}</div>
+        <h3>${item.saboteur.name}</h3>
+        <div class="result-score">${score}<span> / 25</span></div>
+      </div>
+      <div class="result-card-body">
+        <div class="result-lie">The Lie</div>
+        <div class="result-lie-text">"${item.saboteur.lie}"</div>
+        <div class="result-desc">${item.saboteur.description}</div>
+      </div>
+    </div>`;
+}
+</script>
+</body>
+</html>
