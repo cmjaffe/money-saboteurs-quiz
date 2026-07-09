@@ -359,6 +359,51 @@
 
   .retake-wrap { text-align: center; margin-top: 32px; }
 
+  /* ── CTA ── */
+  .cta-card {
+    background: var(--teal);
+    border-radius: 16px;
+    padding: 36px 40px;
+    text-align: center;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+  }
+  .cta-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+  .cta-card p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.8;
+    margin-bottom: 28px;
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    color: var(--teal);
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 16px 36px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+  .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+  .btn-cta .check-icon { color: var(--gold); font-size: 1.3rem; }
+
   /* ── FOOTER ── */
   footer {
     width: 100%;
@@ -453,6 +498,14 @@
     <div class="chart-card">
       <h4>All Nine Saboteur Scores</h4>
       <div id="chart-rows"></div>
+    </div>
+    <div class="cta-card">
+      <h3>Ready to Slay Those Money Saboteurs?</h3>
+      <p>Take this powerful training where you learn more about Money Saboteurs and how to leverage Positive Money so that you can feel more confident, clear, and purposeful with your money.</p>
+      <a class="btn" href="https://positivemoneyclubgym.xperiencify.io/saboteurs/order/" target="_blank" style="display:inline-flex; align-items:center; gap:10px; text-decoration:none;">
+        Start Here
+        <span style="color: var(--gold); font-size:1.3rem; font-weight:700;">✓</span>
+      </a>
     </div>
     <div class="retake-wrap">
       <button class="btn btn-outline" onclick="retake()">Retake the Quiz</button>
